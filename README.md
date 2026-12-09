@@ -12,9 +12,17 @@ Let $u$ be a non-degenerate simple integer linear recurrence. By work of Elgot a
 - `paper/Goel_monadic_theory_linear_recurrence_values_v1.06.pdf` — Compiled preprint PDF (33 pages, 2 figures, 1 table).
 - `paper/Goel_monadic_theory_linear_recurrence_values_v1.06.tex` — Complete standalone LaTeX source (`pdflatex`, two passes).
 
+## Links
+
+- Zenodo (DOI): https://doi.org/10.5281/zenodo.25021288
+- Hexagon: https://hexagonmath.org/2612.00956
+
 ## Companion paper
 
 Multiple reachability is decidable for diagonalizable linear maps of the plane and for rotations in every dimension (Dave Goel, December 9, 2026).
+
+- Zenodo (DOI): https://doi.org/10.5281/zenodo.25021379
+- Hexagon: https://hexagonmath.org/2612.00955
 
 ## Rights
 
