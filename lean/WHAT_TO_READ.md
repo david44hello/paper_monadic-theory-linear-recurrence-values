@@ -41,6 +41,12 @@ and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
      volume I / 10`), avoiding Lean's `ℝ`-valued `tsum = 0` convention for divergent series, and
      states the sequence growth bound `|v_m| ≥ R^{(2/3) m}` (`m ≥ N0`) directly as a mathematical
      hypothesis without importing external Diophantine literature.
+   - Generalizes from the manuscript's semialgebraic `I` and real-analytic trigonometric
+     polynomials `F_a` to arbitrary open `I` and continuous `F_a`; accordingly, Lean explicitly
+     adds the Haar-null frontier hypotheses `hI_bdry` (`volume (frontier I) = 0`) and `hSliceBdry`
+     (`volume (frontier (sliceSet ... d ...)) = 0` for every `d ≥ D0`, including offsets `d = b_j`
+     excluded from `hTail`), together with `hF_zero` and `hF_bdry` (all automatic from
+     semialgebraicity in the manuscript, added in Lean for arbitrary open/continuous data).
    - Proves Weyl equidistribution on `Torus D` for continuous functions and Jordan-measurable sets
      along arithmetic progressions, bounds `B_1(N)` and `B_2(N)` with uniform multiplicity `K_I`,
      and deduces both the `(4/5)(μ(I)/T) N` density lower bound for all sufficiently large `N` and
@@ -81,13 +87,16 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
     analysis proving disconnected `r = 3` recurrences automatically have no lower resonant partner.
 
 - **Conditional companion results (NEVER in Comparator):**
-  - `Defs/Matveev.lean`: Explicit named `Prop` hypotheses `MatveevUnitBound` and
-    `OneAngleLowerBound` representing Matveev's refereed `M = 3` linear-forms-in-logarithms
-    theorem (*Izv. Math.* 64, 2000).
+  - `Defs/Matveev.lean`: Explicit named `Prop` inequalities on abstract height functions
+    (`heightOf : ℂ → ℝ`, `heightPair : ℂ → ℝ → ℝ`) — `MatveevUnitBound` and `OneAngleLowerBound` —
+    modeling Matveev's refereed `M = 3` linear-forms-in-logarithms theorem (*Izv. Math.* 64, 2000).
   - `Growth/ClassicalR3.lean`: Proves the unconditional unit-circle chord identity
-    (`unit_re_sub_eq_half_mul`), **Lemma 3.6** (`lem_3_6_one_angle`, given `MatveevUnitBound` +
-    Liouville bound), and **Proposition 3.7** (`prop_3_7_classical_r3_growth_sep`, given
-    `OneAngleLowerBound`, existence of growth and separation thresholds for `r ≤ 3`).
+    (`unit_re_sub_eq_half_mul`), **Lemma 3.6** (`lem_3_6_one_angle`, assuming `MatveevUnitBound`
+    plus explicit height-compatibility `hHeight_mul` and Liouville lower-bound `hLiouville`
+    hypotheses on the abstract height functions), and **Proposition 3.7**
+    (`prop_3_7_classical_r3_growth_sep`, assuming `OneAngleLowerBound` plus explicit base-height
+    `hH_base` and linear shifted-height-growth `hH_diff` hypotheses, proving existence of growth
+    and separation thresholds for `r ≤ 3`).
 
 ## 3. Not Formalized
 

@@ -28,9 +28,13 @@ project:
     T^D, unconditional): for any torus dimension D, irrational rotation q0 * theta_0, continuous
     component functions F_a with measure-zero zero sets and level boundaries, sequence growth
     |v_m| >= R^((2/3) m) for m >= N0, and continuous pattern data (I, b, delta, D0) meeting
-    conditions (a)-(d) (with ENNReal tail sum < volume I / 10), proves that for all sufficiently
-    large N at least (4/5)(mu(I)/T) N integers n in [N, 2N] with n = t_0 (mod T) realize (DPR) via
-    n_j = n + b_j, and hence (DPR) holds for every N >= 1; and
+    conditions (a)-(d) (with ENNReal tail sum < volume I / 10) together with two Haar-null
+    frontier hypotheses added in Lean because Lean generalizes from semialgebraic I and
+    trigonometric-polynomial F_a to arbitrary open I and continuous F_a — namely that the pattern
+    region I has Haar-null frontier (volume (frontier I) = 0) and that every slice set at offset
+    d >= D0 (including offsets d = b_j excluded from the tail sum) has Haar-null frontier — proves
+    that for all sufficiently large N at least (4/5)(mu(I)/T) N integers n in [N, 2N] with
+    n = t_0 (mod T) realize (DPR) via n_j = n + b_j, and hence (DPR) holds for every N >= 1; and
     (3) lem_5_4_analytic_sublevel (Lemma 5.4, uniform sublevel-set measure decay, unconditional):
     for any dimension k0 >= 1, sup-norm compact ball U0 = closedBall x0 r in R^{k0} (r > 0), and
     finite-dimensional real vector space V of functions real-analytic at every point of U0, proves
@@ -44,8 +48,10 @@ project:
     sparsity), Section 4 Step 1 (bounded sorting window), and Section 7 (automatic
     no-lower-resonant-partner structural classification for disconnected r = 3); and proves
     conditionally (Lemma 3.6 and Proposition 3.7, existence of classical r <= 3 growth and
-    separation thresholds) from explicit named Prop hypotheses (MatveevUnitBound and
-    OneAngleLowerBound, companion library only, never in the Comparator). The paper's main MSO
+    separation thresholds) from explicit named Prop inequalities on abstract height functions
+    (MatveevUnitBound and OneAngleLowerBound, plus explicit height-compatibility and Liouville
+    lower-bound hypotheses in Lemma 3.6 and explicit base-height and linear shifted-height-growth
+    hypotheses in Proposition 3.7; companion library only, never in the Comparator). The paper's main MSO
     decidability theorems (Theorems 1.1-1.3), Lemma 5.6, Lemma 5.7 for D >= 2, Theorem 5.9,
     and all decidability, effective computability, and automata/transducer claims are NOT
     formalized in Lean.
@@ -132,8 +138,10 @@ status:
     Companion modules additionally prove unconditionally Corollary 5.5, Lemma 5.7 (D = 1),
     Lemma 5.8(2), Lemma 3.1, Corollary 3.4, Lemma 3.5(1)-(2), Section 4 Step 1, and Section 7
     (disconnected r = 3 no-lower-resonant-partner classification), and prove conditionally
-    Lemma 3.6 and Proposition 3.7 from explicit named Prop hypotheses (MatveevUnitBound and
-    OneAngleLowerBound, companion library only, never in Comparator). Does NOT formalize
+    Lemma 3.6 and Proposition 3.7 from explicit named Prop inequalities on abstract height
+    functions (MatveevUnitBound and OneAngleLowerBound, plus height-compatibility and Liouville
+    hypotheses in Lemma 3.6 and base-height and linear shifted-height-growth hypotheses in
+    Proposition 3.7; companion library only, never in Comparator). Does NOT formalize
     Theorems 1.1-1.3, Lemma 5.6, Lemma 5.7 for D >= 2, Theorem 5.9, or any decidability,
     effective computability, or automata/transducer claims.
   sorry_count: 0
@@ -160,17 +168,36 @@ fidelity:
     (effective Kronecker via ETK), Lemma 5.7 for D >= 2 (Milnor-Thom), Theorem 5.9 (multidimensional
     polar-cone continuous pattern induction), and every "decidable" or "effectively computable"
     assertion are NOT formalized in Lean.
-    (2) Theorem 5.3 (thm_5_3_averaging_principle): states the tail-sum hypothesis (d) directly as
-    an ENNReal tsum (< volume I / 10) so divergent series evaluate to top rather than 0, and states
-    the growth hypothesis |v_m| >= R^((2/3) m) directly as a sequence hypothesis without importing
-    external Diophantine literature.
+    (2) Theorem 5.3 (thm_5_3_averaging_principle): generalizes the manuscript's real-analytic
+    trigonometric polynomials F_a and open semialgebraic pattern region I to arbitrary continuous
+    functions F_a on T^D and an arbitrary open set I. In the manuscript, semialgebraicity of I and
+    of the slice sets J_d(1, delta_l) guarantees Haar-null frontiers automatically; because an
+    arbitrary open set or continuous-function slice set need not have measure-zero frontier, Lean
+    explicitly adds four Haar-null regularity hypotheses: (a) hI_bdry (volume (frontier I) = 0)
+    for the pattern region I; (b) hSliceBdry (volume (frontier (sliceSet ... d 1 (delta (l-1))))
+    = 0) for every offset d >= D0, quantified uniformly over all d >= D0 including offsets d = b_j
+    excluded from the tail sum hTail; and (c) hF_zero and hF_bdry (measure-zero zero sets and
+    positive-level strip frontiers for each F_a). Both frontier hypotheses hI_bdry and hSliceBdry
+    are added in Lean (not listed explicitly in the manuscript statement because they follow from
+    semialgebraicity there). Lean also states the tail-sum hypothesis (d) directly as an ENNReal
+    tsum (< volume I / 10) so divergent series evaluate to top rather than 0, and states the growth
+    hypothesis |v_m| >= R^((2/3) m) directly as a sequence hypothesis without importing external
+    Diophantine literature.
     (3) Lemma 5.4 (lem_5_4_analytic_sublevel): models the compact connected analytic ball U0 as the
     sup-norm closed ball Metric.closedBall x0 r in Fin k0 -> R (a closed axis-parallel cube,
     matching the cube-subdivision argument of Appendix A.1).
     (4) Companion modules Lemma 3.6 and Proposition 3.7 (not compared in Comparator): proved
-    conditionally on explicit named Prop hypotheses (MatveevUnitBound and OneAngleLowerBound)
-    representing Matveev's refereed M = 3 linear-forms-in-logarithms theorem (Izv. Math. 64, 2000)
-    as existence of growth and separation thresholds (not effective computability).
+    conditionally on explicit named Prop inequalities on abstract height functions heightOf : C -> R
+    and heightPair : C -> R -> R — namely MatveevUnitBound and OneAngleLowerBound (representing
+    Matveev's refereed M = 3 linear-forms-in-logarithms theorem, Izv. Math. 64, 2000) — together
+    with additional explicit Diophantine hypotheses on those abstract height functions: Lemma 3.6
+    (lem_3_6_one_angle) additionally assumes height compatibility (hHeight_mul: heightOf(eta * conj
+    omega), heightOf(eta * omega) <= 2 * heightPair eta t for |eta| = 1, |t| <= 1) and a Liouville
+    lower bound (hLiouville: exp(-CL * heightPair eta t) <= min(|t - 1|, |t + 1|) for |t| > 1);
+    Proposition 3.7 (prop_3_7_classical_r3_growth_sep) additionally assumes a base height bound
+    (hH_base: heightPair <= Ch for +/- A/(2|B|)) and linear height growth for shifted data
+    (hH_diff: heightPair <= Ch * (1 + d) for all d >= 1). Both prove existence of growth and
+    separation thresholds (not effective computability).
 review:
   status: agent-reviewed
   reviewers:
@@ -219,9 +246,13 @@ alignment:
       Theorem 5.3 (discrete-to-continuous averaging principle on T^D): given torus dimension D,
       irrational rotation q0 * theta_0, continuous component functions F_a with measure-zero zero
       sets and level boundaries, sequence growth |v_m| >= R^((2/3) m) for m >= N0, and continuous
-      pattern data (I, b, delta, D0) satisfying conditions (a)-(d) (ENNReal tail sum < volume I / 10),
-      for all sufficiently large N at least (4/5)(mu(I)/T) N integers n in [N, 2N] with
-      n = t_0 (mod T) realize (DPR) via n_j = n + b_j, and (DPR) holds for every N >= 1.
+      pattern data (I, b, delta, D0) satisfying conditions (a)-(d) (ENNReal tail sum < volume I / 10)
+      plus the two Lean-added Haar-null frontier hypotheses (volume (frontier I) = 0 for the open
+      pattern region I, and volume (frontier (sliceSet ... d 1 (delta (l-1)))) = 0 for every offset
+      d >= D0 including offsets d = b_j excluded from the tail sum; automatic in the manuscript
+      from semialgebraicity of I and trigonometric-polynomial F_a, added in Lean for general open I
+      and continuous F_a), for all sufficiently large N at least (4/5)(mu(I)/T) N integers n in
+      [N, 2N] with n = t_0 (mod T) realize (DPR) via n_j = n + b_j, and (DPR) holds for every N >= 1.
     lean: RecurrenceMSORegistry.thm_5_3_averaging_principle
     module: RegistryChallenge
     status: proved

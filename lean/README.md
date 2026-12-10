@@ -12,7 +12,9 @@ Zenodo Concept DOI `10.5281/zenodo.25021287`, Hexagon `2612.00956`).
      (Examples 8.1, 8.3, 8.4 with full dominant-group, connectedness, and `D = 2` surjectivity
      witnesses, plus Lemma 8.2 sharp `r ≤ 4` minimality).
   2. `RecurrenceMSORegistry.thm_5_3_averaging_principle` — **Theorem 5.3** (discrete-to-continuous
-     averaging principle on `𝕋^D` in arbitrary dimension `D`).
+     averaging principle on `𝕋^D` in arbitrary dimension `D`, with Lean-added Haar-null frontier
+     hypotheses on open `I` and on every slice at offset `d ≥ D0`, including offsets excluded from
+     the tail sum).
   3. `RecurrenceMSORegistry.lem_5_4_analytic_sublevel` — **Lemma 5.4** (uniform sublevel-set
      measure decay for finite-dimensional spaces of real-analytic functions on compact sup-norm
      balls `closedBall x0 r ⊂ ℝ^{k0}`).
@@ -22,9 +24,11 @@ Zenodo Concept DOI `10.5281/zenodo.25021287`, Hexagon `2612.00956`).
     (`Growth/LogR.lean`), Corollary 3.4 + Lemma 3.5(1)–(2) + Section 4 Step 1
     (`Growth/OrderTransfer.lean`), and Section 7 disconnected `r = 3` structural classification
     (`R3/NoLowerPartner.lean`).
-  - Conditional on named refereed `Prop` hypotheses (`Defs/Matveev.lean`, NEVER in Comparator):
-    Lemma 3.6 (`lem_3_6_one_angle`) and Proposition 3.7 (`prop_3_7_classical_r3_growth_sep`) in
-    `Growth/ClassicalR3.lean`.
+  - Conditional on named `Prop` inequalities on abstract height functions (`Defs/Matveev.lean`,
+    NEVER in Comparator): Lemma 3.6 (`lem_3_6_one_angle`, assuming `MatveevUnitBound` plus
+    height-compatibility and Liouville lower-bound hypotheses) and Proposition 3.7
+    (`prop_3_7_classical_r3_growth_sep`, assuming `OneAngleLowerBound` plus base-height and linear
+    shifted-height-growth hypotheses) in `Growth/ClassicalR3.lean`.
 - **Not formalized in Lean:** Theorems 1.1–1.3 (MSO decidability), Lemma 5.6, Lemma 5.7 for
   `D ≥ 2`, Theorem 5.9, and all `"decidable"`, `"effectively computable"`, and automata/transducer
   claims.

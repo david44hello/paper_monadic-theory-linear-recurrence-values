@@ -31,9 +31,13 @@ mathematical engines from the paper, together with a 26-module companion proof l
    for any torus dimension `D`, irrational rotation `q0 • θ₀`, continuous component functions
    `F_a` with measure-zero zero sets and level boundaries, sequence growth `|v_m| ≥ R^{(2/3) m}`
    for `m ≥ N0`, and continuous pattern data `(I, b, δ, D0)` satisfying conditions (a)–(d)
-   (stated with an `ENNReal` tail sum `< volume I / 10`), proves that for all sufficiently large
-   `N` at least `(4/5)(μ(I)/T) N` integers `n ∈ [N, 2N]` with `n ≡ t_0 (mod T)` realize `(DPR)`
-   via `n_j = n + b_j`, and hence `(DPR)` holds for every `N ≥ 1`.
+   (stated with an `ENNReal` tail sum `< volume I / 10`) together with two Lean-added Haar-null
+   frontier hypotheses (`volume (frontier I) = 0` for the open region `I`, and
+   `volume (frontier (sliceSet ... d ...)) = 0` for every offset `d ≥ D0`, including offsets
+   `d = b_j` excluded from the tail sum; automatic from semialgebraicity in the manuscript and
+   added in Lean because Lean generalizes to arbitrary open `I` and continuous `F_a`), proves that
+   for all sufficiently large `N` at least `(4/5)(μ(I)/T) N` integers `n ∈ [N, 2N]` with
+   `n ≡ t_0 (mod T)` realize `(DPR)` via `n_j = n + b_j`, and hence `(DPR)` holds for every `N ≥ 1`.
 3. **Lemma 5.4 (uniform sublevel-set measure decay)**
    (`RecurrenceMSORegistry.lem_5_4_analytic_sublevel`, unconditional, Mathlib-only):
    for any dimension `k0 ≥ 1`, sup-norm compact ball `U_0 = Metric.closedBall x0 r ⊂ ℝ^{k0}`
@@ -49,8 +53,10 @@ Lemma 3.1 (Cauchy root bound and `log R` lower bound), Corollary 3.4 (sign agree
 3.5(1)–(2) (order transfer and sparsity), Section 4 Step 1 (bounded sorting window `W`), and
 Section 7 (automatic no-lower-resonant-partner structural analysis for disconnected `r = 3`);
 and proves conditionally (Lemma 3.6 and Proposition 3.7, existence of classical `r ≤ 3` growth
-and separation thresholds) given explicit named `Prop` hypotheses (`MatveevUnitBound` and
-`OneAngleLowerBound`, representing Matveev's refereed 2000 theorem; companion library only,
+and separation thresholds) given explicit named `Prop` inequalities on abstract height functions
+(`MatveevUnitBound` and `OneAngleLowerBound`, representing Matveev's refereed 2000 theorem, plus
+explicit height-compatibility and Liouville lower-bound hypotheses in Lemma 3.6 and explicit
+base-height and linear shifted-height-growth hypotheses in Proposition 3.7; companion library only,
 never in the Comparator).
 
 All 26 library modules in `lean/RecurrenceMSO/` and `lean/RegistrySolution.lean` build with zero
