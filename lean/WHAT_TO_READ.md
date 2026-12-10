@@ -1,0 +1,105 @@
+# What to Read — Proof Guide
+
+This guide explains what `lean/` proves, how its Lean statements relate to the frozen `v1.06`
+manuscript (*The monadic theory of non-degenerate simple linear recurrence values is decidable
+for three dominant roots*, Dave Goel), where Lean uses a concrete representation, and how the
+release is verified.
+
+## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+
+All three declarations in `comparator.json` are **unconditional** and depend strictly on Mathlib
+and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+1. **`RecurrenceMSORegistry.prop_1_4_limits_of_method`** (**Proposition 1.4, Parts (1)–(2)
+   complete**, `B_main.tex:135–140`, Section 8 `body_B.tex:797–871`, proved via
+   `RecurrenceMSO/Limits.lean` and `RecurrenceMSO/Limits/{GaussPow,Order5,MinimalOrder,Order8D2,Order8D1}.lean`):
+   - **Part (1):** Exhibits `γ, α : Fin 5 → ℂ` for the explicit order-5 simple integer LRS
+     `uOrder5 n = 5(-25)^n + 4 Re((15+20i)^n) + 2 Re((-7+24i)^n)` (`Example 8.1`), proving
+     non-degeneracy (`NonDegenerateDom`), conjugate closure (`ConjClosedDom`), exact value formula,
+     connectedness of the identity component `IsConnected (domOrbitCoset γ 2 0)` (certifying
+     `q_0 = 2`), positivity of coset `0`, and zero-reachingness of coset `1`. Together with
+     `lemma_8_2_minimal_order` (`Lemma 8.2`), proving no non-degenerate conjugate-closed dominant
+     system with `r ≤ 4` roots (hence no simple non-degenerate integer LRS of order `k ≤ 4`) has
+     both a positive and a zero-reaching component.
+   - **Part (2):** For both explicit order-8 simple integer LRS `uOrder8D2` (`Example 8.3`,
+     `D = 2`, `R = 6500`) and `uOrder8D1` (`Example 8.4`, `D = 1`, `R = 5000`), exhibits the full
+     `Fin 7` non-degenerate conjugate-closed dominant system, exact value formula, connected
+     identity component (`q_0 = 2`, plus explicit 2-torus surjectivity at `D = 2` via 2D Kronecker
+     density and `ZMod 5`/`ZMod 13` multiplicative independence), one positive and one
+     zero-reaching component, infinity of `valueSetNat u`, infinity of both `1` and `3 mod 4`
+     residues in `Nat.nth (· ∈ valueSetNat u)`, and impossibility of the consecutive block
+     `(1, 1, 1)` modulo `4` (`¬ HasBlock111Mod4 u`).
+   - **Comparator bridge:** `RegistryChallenge.lean` defines its own standalone copy of the
+     recursive `gaussPow` function; `RegistrySolution.lean` bridges it via a 3-line private
+     induction lemma (`gaussPow_eq_lib`).
+
+2. **`RecurrenceMSORegistry.thm_5_3_averaging_principle`** (**Theorem 5.3**, `body_B.tex:482–537`,
+   proved via `RecurrenceMSO/Torus/{Weyl,WeylSets,AveragingCount,Averaging}.lean`):
+   - Models the `D`-dimensional torus `𝕋^D = (ℝ / 2πℤ)^D` via `Torus D := Fin D → UnitAddCircle`
+     (`(ℝ / ℤ)^D`) carrying normalized Haar probability measure `volume`.
+   - States the tail-sum hypothesis (d) directly in `ENNReal` (`∑' d, volume (sliceSet ...) <
+     volume I / 10`), avoiding Lean's `ℝ`-valued `tsum = 0` convention for divergent series, and
+     states the sequence growth bound `|v_m| ≥ R^{(2/3) m}` (`m ≥ N0`) directly as a mathematical
+     hypothesis without importing external Diophantine literature.
+   - Proves Weyl equidistribution on `Torus D` for continuous functions and Jordan-measurable sets
+     along arithmetic progressions, bounds `B_1(N)` and `B_2(N)` with uniform multiplicity `K_I`,
+     and deduces both the `(4/5)(μ(I)/T) N` density lower bound for all sufficiently large `N` and
+     existence of `(DPR)` realizations for every `N ≥ 1`.
+
+3. **`RecurrenceMSORegistry.lem_5_4_analytic_sublevel`** (**Lemma 5.4**, `body_B.tex:543–548`,
+   `appendix_B_lemmas.tex:16–26`, proved via
+   `RecurrenceMSO/Analytic/{Sublevel1D,Directions,Slicing,Sublevel}.lean`):
+   - Models the compact connected analytic ball `U_0 ⊂ ℝ^{k0}` (`k0 ≥ 1`) via the sup-norm closed
+     ball `Metric.closedBall x0 r` in `Fin k0 → ℝ` (a closed axis-parallel cube matching the
+     cube-subdivision argument of Appendix A.1).
+   - Factors the finite-dimensional space `V` through its image `W ⊆ C(U_0, ℝ)` (so functions
+     vanishing on `U_0` are cleanly quotiented out), obtains a nonzero directional derivative at
+     every `(w, x) ∈ S_W × U_0` via convexity of `U_0` and the 1D analytic identity theorem, and
+     combines Fubini slicing with the 1D iterated-MVT interval sublevel estimate (`6(2^m - 1)`).
+
+## 2. Companion Library Modules (`RecurrenceMSO/`)
+
+All 26 modules in `RecurrenceMSO/` build with zero `sorry` and strictly Lean's three standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+- **Unconditional companion results:**
+  - `Analytic/{FourierLift,SliceDecay,Decay}.lean`: **Corollary 5.5** (`cor_5_5_decay`) — uniform
+    sublevel decay for finite families of nonzero trigonometric polynomials on `Torus D` and
+    exponential slice-set measure decay `R^{-α d}`.
+  - `Torus/CleanCubes1D.lean`: **Lemma 5.7 (`D = 1`)** (`lem_5_7_clean_cubes_1D`) — clean open
+    sub-arcs avoiding slice sets on `S^1` (covering all of Theorem 1.1 without Milnor–Thom).
+  - `Torus/Stabilizer.lean`: **Lemma 5.8(2)** (`lem_5_8_stabilizer_card`) — finiteness and
+    cardinality bound `|H_bad(V_0)| ≤ s q_0` for any proper closed subgroup `H_0 ⊊ Torus D`.
+  - `Growth/LogR.lean`: **Lemma 3.1** (`cauchy_root_bound`, `lem_3_1_logR_deg1`, `lem_3_1_logR`)
+    — Cauchy root bound and effective lower bound `log R ≥ (1/4)(2(H+1)^2)^{-k^2}` via minimal
+    polynomial degree `≤ k^2` over `ℚ(z, conj z)` and Galois conjugate bounds.
+  - `Growth/OrderTransfer.lean`: **Corollary 3.4** (`cor_3_4_sign_agreement`), **Lemma 3.5(1)–(2)**
+    (`lem_3_5_order_transfer`, `lem_3_5_sparsity`), and **Section 4 Step 1**
+    (`sec_4_sorting_window`, bounded sorting window `W`).
+  - `R3/NoLowerPartner.lean`: **Section 7** (`r3_separated_dichotomy`, `r3_transverse_same_slope`,
+    `r3_transverse_no_same_leading_part`, `r3_tangent_no_resonant_partner`) — complete structural
+    analysis proving disconnected `r = 3` recurrences automatically have no lower resonant partner.
+
+- **Conditional companion results (NEVER in Comparator):**
+  - `Defs/Matveev.lean`: Explicit named `Prop` hypotheses `MatveevUnitBound` and
+    `OneAngleLowerBound` representing Matveev's refereed `M = 3` linear-forms-in-logarithms
+    theorem (*Izv. Math.* 64, 2000).
+  - `Growth/ClassicalR3.lean`: Proves the unconditional unit-circle chord identity
+    (`unit_re_sub_eq_half_mul`), **Lemma 3.6** (`lem_3_6_one_angle`, given `MatveevUnitBound` +
+    Liouville bound), and **Proposition 3.7** (`prop_3_7_classical_r3_growth_sep`, given
+    `OneAngleLowerBound`, existence of growth and separation thresholds for `r ≤ 3`).
+
+## 3. Not Formalized
+
+Recorded honestly in `CLAIM_MAP.tsv`:
+- **Theorems 1.1, 1.2, and 1.3** (all MSO decidability theorems, Büchi/Semënov/Shelah
+  composition, automata and transducers);
+- **Lemma 5.6** (effective Kronecker via Erdős–Turán–Koksma);
+- **Lemma 5.7 for `D ≥ 2`** (Milnor–Thom Betti bound);
+- **Theorem 5.9** (multidimensional polar-cone continuous pattern induction);
+- All *"decidable"* and *"effectively computable"* assertions across the paper.
+
+## 4. Verification
+
+Pending independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`,
+`scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed `bwrap` `lake comparator`).

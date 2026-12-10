@@ -1,0 +1,227 @@
+version: v0.4
+project:
+  name: >-
+    Limits of Prodisjunctivity (Proposition 1.4), Torus Averaging Principle (Theorem 5.3), and
+    Uniform Real-Analytic Sublevel-Set Decay (Lemma 5.4) for Linear Recurrence Value Sets
+  description: >-
+    A Lean 4.35.0 formalization of three unconditional core mathematical engines from "The monadic
+    theory of non-degenerate simple linear recurrence values is decidable for three dominant roots"
+    (Dave Goel, v1.06, 33 pp.). All library modules (lean/RecurrenceMSO/) and
+    lean/RegistrySolution.lean compile with zero sorry, zero custom Lean axioms, and zero
+    native_decide on Lean's three standard axioms (propext, Classical.choice, Quot.sound). The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 276 lines, pure
+    term-mode, three deliberate statement-side sorry placeholders) compares three unconditional
+    research engines:
+    (1) prop_1_4_limits_of_method (Proposition 1.4, Parts (1)-(2) complete, unconditional):
+    Part (1) exhibits the order-5 simple non-degenerate integer linear recurrence uOrder5 with 5
+    dominant roots of modulus 25, connected identity component (q0 = 2), one positive component
+    (a = 0) and one zero-reaching component (a = 1), together with sharp minimality showing no
+    non-degenerate conjugate-closed dominant system with r <= 4 roots (hence no simple
+    non-degenerate integer LRS of order k <= 4) has both a positive and a zero-reaching component;
+    Part (2) exhibits both order-8 simple non-degenerate integer linear recurrences uOrder8D2
+    (D = 2, R = 6500) and uOrder8D1 (D = 1, R = 5000), each with 7 dominant roots, connected
+    identity component (q0 = 2, plus explicit 2-torus surjectivity at D = 2), one positive and one
+    zero-reaching component, whose infinite non-negative value sets take residues 1 and 3 mod 4
+    infinitely often while never realizing the consecutive block (1, 1, 1) mod 4 (proving neither
+    increasing enumeration is prodisjunctive);
+    (2) thm_5_3_averaging_principle (Theorem 5.3, discrete-to-continuous averaging principle on
+    T^D, unconditional): for any torus dimension D, irrational rotation q0 * theta_0, continuous
+    component functions F_a with measure-zero zero sets and level boundaries, sequence growth
+    |v_m| >= R^((2/3) m) for m >= N0, and continuous pattern data (I, b, delta, D0) meeting
+    conditions (a)-(d) (with ENNReal tail sum < volume I / 10), proves that for all sufficiently
+    large N at least (4/5)(mu(I)/T) N integers n in [N, 2N] with n = t_0 (mod T) realize (DPR) via
+    n_j = n + b_j, and hence (DPR) holds for every N >= 1; and
+    (3) lem_5_4_analytic_sublevel (Lemma 5.4, uniform sublevel-set measure decay, unconditional):
+    for any dimension k0 >= 1, sup-norm compact ball U0 = closedBall x0 r in R^{k0} (r > 0), and
+    finite-dimensional real vector space V of functions real-analytic at every point of U0, proves
+    there exist uniform constants C > 0 and M >= 1 such that for every g in V not identically zero
+    on U0 and every zeta > 0, vol({x in U0 : |g(x)| <= zeta}) <= C (zeta / sup_{U0} |g|)^(1/M).
+    The companion proof library (lean/RecurrenceMSO/) additionally proves unconditionally
+    Corollary 5.5 (exponential decay of slice-set measures for trigonometric polynomials),
+    Lemma 5.7 in dimension D = 1 (clean open sub-arcs avoiding slice sets), Lemma 5.8(2)
+    (finiteness and cardinality bound |H_bad(V0)| <= s * q0), Lemma 3.1 (effective Cauchy and
+    log R lower bounds), Corollary 3.4 (sign agreement), Lemma 3.5(1)-(2) (order transfer and
+    sparsity), Section 4 Step 1 (bounded sorting window), and Section 7 (automatic
+    no-lower-resonant-partner structural classification for disconnected r = 3); and proves
+    conditionally (Lemma 3.6 and Proposition 3.7, existence of classical r <= 3 growth and
+    separation thresholds) from explicit named Prop hypotheses (MatveevUnitBound and
+    OneAngleLowerBound, companion library only, never in the Comparator). The paper's main MSO
+    decidability theorems (Theorems 1.1-1.3), Lemma 5.6, Lemma 5.7 for D >= 2, Theorem 5.9,
+    and all decidability, effective computability, and automata/transducer claims are NOT
+    formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.DS
+  - cs.LO
+  msc2020:
+  - 68Q60
+  - 11B37
+  - 11J86
+  - 37A44
+sources:
+- title: >-
+    The monadic theory of non-degenerate simple linear recurrence values is decidable for three
+    dominant roots
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25021287
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25021287
+  relationship: formalizes
+- title: "On expansions of monadic second-order logic with dynamical predicates"
+  authors:
+  - Joris Nieuwveld
+  - Joël Ouaknine
+  id: 10.4230/LIPIcs.MFCS.2025.80
+  type: paper
+  location: https://doi.org/10.4230/LIPIcs.MFCS.2025.80
+  relationship: background
+- title: "The monadic theory of toric words"
+  authors:
+  - Valérie Berthé
+  - Toghrul Karimov
+  - Joris Nieuwveld
+  - Joël Ouaknine
+  - Mihir Vahanwala
+  - James Worrell
+  id: 10.1016/j.tcs.2024.114959
+  type: paper
+  location: https://doi.org/10.1016/j.tcs.2024.114959
+  relationship: background
+- title: "The distance between terms of an algebraic recurrence sequence"
+  authors:
+  - Maurice Mignotte
+  - T. N. Shorey
+  - Robert Tijdeman
+  id: 10.1515/crll.1984.349.63
+  type: paper
+  location: https://doi.org/10.1515/crll.1984.349.63
+  relationship: background
+- title: "Real Algebraic Geometry"
+  authors:
+  - Jacek Bochnak
+  - Michel Coste
+  - Marie-Françoise Roy
+  id: 10.1007/978-3-662-03718-8
+  type: book
+  location: https://doi.org/10.1007/978-3-662-03718-8
+  relationship: background
+- title: "Heights in Diophantine Geometry"
+  authors:
+  - Enrico Bombieri
+  - Walter Gubler
+  id: 10.1017/CBO9780511542879
+  type: book
+  location: https://doi.org/10.1017/CBO9780511542879
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Formalizes three unconditional standalone research engines in lean/RegistryChallenge.lean and
+    lean/RegistrySolution.lean (prop_1_4_limits_of_method for Proposition 1.4 Parts (1)-(2)
+    complete; thm_5_3_averaging_principle for Theorem 5.3; lem_5_4_analytic_sublevel for Lemma 5.4)
+    plus a companion proof library in lean/RecurrenceMSO/ (zero sorry, zero custom Lean axioms,
+    zero native_decide in lean/RecurrenceMSO/ and lean/RegistrySolution.lean;
+    lean/RegistryChallenge.lean carries the 3 deliberate statement-side sorry placeholders).
+    Companion modules additionally prove unconditionally Corollary 5.5, Lemma 5.7 (D = 1),
+    Lemma 5.8(2), Lemma 3.1, Corollary 3.4, Lemma 3.5(1)-(2), Section 4 Step 1, and Section 7
+    (disconnected r = 3 no-lower-resonant-partner classification), and prove conditionally
+    Lemma 3.6 and Proposition 3.7 from explicit named Prop hypotheses (MatveevUnitBound and
+    OneAngleLowerBound, companion library only, never in Comparator). Does NOT formalize
+    Theorems 1.1-1.3, Lemma 5.6, Lemma 5.7 for D >= 2, Theorem 5.9, or any decidability,
+    effective computability, or automata/transducer claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, a Google Gemini coordinating session authored the standalone
+      Palomar challenge/solution pair (lean/RegistryChallenge.lean, lean/RegistrySolution.lean),
+      Proposition 1.4, Section 3/4/7 companion modules, and release packaging; an OpenAI Codex
+      prover session authored the 12-module Section 5 analytic and torus-equidistribution library
+      (Theorem 5.3, Lemma 5.4, Corollary 5.5, Lemma 5.7 D = 1); and an independent Google Gemini
+      verifier session (separate run, zero code authored) audited statements against the frozen
+      v1.06 manuscript and independently verified the cold build, kernel axiom reports, kernel
+      replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: Theorems 1.1-1.3 (all MSO decidability theorems), Lemma 5.6
+    (effective Kronecker via ETK), Lemma 5.7 for D >= 2 (Milnor-Thom), Theorem 5.9 (multidimensional
+    polar-cone continuous pattern induction), and every "decidable" or "effectively computable"
+    assertion are NOT formalized in Lean.
+    (2) Theorem 5.3 (thm_5_3_averaging_principle): states the tail-sum hypothesis (d) directly as
+    an ENNReal tsum (< volume I / 10) so divergent series evaluate to top rather than 0, and states
+    the growth hypothesis |v_m| >= R^((2/3) m) directly as a sequence hypothesis without importing
+    external Diophantine literature.
+    (3) Lemma 5.4 (lem_5_4_analytic_sublevel): models the compact connected analytic ball U0 as the
+    sup-norm closed ball Metric.closedBall x0 r in Fin k0 -> R (a closed axis-parallel cube,
+    matching the cube-subdivision argument of Appendix A.1).
+    (4) Companion modules Lemma 3.6 and Proposition 3.7 (not compared in Comparator): proved
+    conditionally on explicit named Prop hypotheses (MatveevUnitBound and OneAngleLowerBound)
+    representing Matveev's refereed M = 3 linear-forms-in-logarithms theorem (Izv. Math. 64, 2000)
+    as existence of growth and separation thresholds (not effective computability).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent cold verification receipts (cold build, PrintAxioms, kernel replay, and
+    sandboxed lake comparator).
+alignment:
+  namespace: RecurrenceMSORegistry
+  statements:
+  - source: >-
+      Proposition 1.4, Parts (1)-(2) (limits of the prodisjunctivity method): (1) explicit order-5
+      simple non-degenerate integer LRS uOrder5 with r = 5 dominant roots of modulus 25, connected
+      identity component (q0 = 2), one positive component (a = 0) and one zero-reaching component
+      (a = 1), together with sharp minimality showing no non-degenerate conjugate-closed dominant
+      system with r <= 4 roots has both a positive and a zero-reaching component; (2) explicit
+      order-8 simple non-degenerate integer LRS uOrder8D2 (D = 2, R = 6500, explicit 2-torus
+      surjectivity) and uOrder8D1 (D = 1, R = 5000), each with r = 7 dominant roots, connected
+      identity component (q0 = 2), one positive and one zero-reaching component, whose infinite
+      non-negative value sets take residues 1 and 3 mod 4 infinitely often while never realizing
+      the consecutive block (1, 1, 1) mod 4.
+    lean: RecurrenceMSORegistry.prop_1_4_limits_of_method
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in RecurrenceMSO.Limits
+      (example_8_1_order5, lemma_8_2_minimal_order, example_8_3_order8_D2, example_8_4_order8_D1)
+      using Gaussian modular arithmetic (ZMod 5, ZMod 13), exact algebraic bounds, and 1D/2D
+      irrational-rotation density.
+  - source: >-
+      Theorem 5.3 (discrete-to-continuous averaging principle on T^D): given torus dimension D,
+      irrational rotation q0 * theta_0, continuous component functions F_a with measure-zero zero
+      sets and level boundaries, sequence growth |v_m| >= R^((2/3) m) for m >= N0, and continuous
+      pattern data (I, b, delta, D0) satisfying conditions (a)-(d) (ENNReal tail sum < volume I / 10),
+      for all sufficiently large N at least (4/5)(mu(I)/T) N integers n in [N, 2N] with
+      n = t_0 (mod T) realize (DPR) via n_j = n + b_j, and (DPR) holds for every N >= 1.
+    lean: RecurrenceMSORegistry.thm_5_3_averaging_principle
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in RecurrenceMSO.Torus.Averaging using
+      RecurrenceMSO.Torus.{Weyl,WeylSets,AveragingCount}.
+  - source: >-
+      Lemma 5.4 (uniform sublevel-set measure decay for real-analytic function spaces): for any
+      dimension k0 >= 1, sup-norm closed ball U0 = closedBall x0 r in R^{k0} (r > 0), and
+      finite-dimensional real vector space V of functions real-analytic at every point of U0,
+      there exist uniform constants C > 0 and M >= 1 such that for every g in V not identically
+      zero on U0 and every zeta > 0, vol({x in U0 : |g(x)| <= zeta}) <= C (zeta / sup_{U0} |g|)^(1/M).
+    lean: RecurrenceMSORegistry.lem_5_4_analytic_sublevel
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in RecurrenceMSO.Analytic.Sublevel using
+      RecurrenceMSO.Analytic.{Sublevel1D,Directions,Slicing}.

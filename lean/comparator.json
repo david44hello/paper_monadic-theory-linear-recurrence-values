@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "RecurrenceMSORegistry.prop_1_4_limits_of_method",
+    "RecurrenceMSORegistry.thm_5_3_averaging_principle",
+    "RecurrenceMSORegistry.lem_5_4_analytic_sublevel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

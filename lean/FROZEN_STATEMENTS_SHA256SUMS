@@ -1,0 +1,5 @@
+# Paper v1.06 Frozen Statement SHA-256 Checksums
+4b6bf6fdc12f23a8727a9328d48336c21ff0e0dd9810a064b5848f5208bc2a8a  RegistryChallenge.lean
+759dd1a6d11e21347e57b52909c944ab9c4349227f318e97873b06529c1da74f  RecurrenceMSO/Defs/Recurrence.lean
+0c4a046ca6bab3267c9d99e80ff64d0c7911a0d8628e50f08d29c4d8ed2a9d77  RecurrenceMSO/Defs/Torus.lean
+977c70e7834910daa71b08ca29bc9e04d5094839bb79eb1c6af2a74f821175dd  comparator.json
