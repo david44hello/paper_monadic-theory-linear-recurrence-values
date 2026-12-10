@@ -99,7 +99,31 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 - **Theorem 5.9** (multidimensional polar-cone continuous pattern induction);
 - All *"decidable"* and *"effectively computable"* assertions across the paper.
 
-## 4. Verification
+## 4. Verification and Kernel Checking
 
-Pending independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`,
-`scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed `bwrap` `lake comparator`).
+The release was verified cold on Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) at
+commit `16062100b3f31aa85f04c766daf48b9f1c856162` (tree `2f687f1a55521052023a9d19350e3ed8eb1c740f`;
+all Lean sources, comparator inputs, claim maps, scripts, and build manifests carry over
+byte-identically to the final commit):
+
+1. `bash scripts/check.sh` — **PASS** (`FROZEN_STATEMENTS_SHA256SUMS` 4/4 OK; source hygiene scan
+   clean; `3,223` + `3,219` build jobs, `0` errors and `0` warnings across all `26` library
+   modules and `RegistrySolution.lean`; `38` distinct mapped declarations across `17` mapped rows,
+   `14` unmapped; `AUDIT.md` matches; clean `git status`).
+2. `lake env lean PrintAxioms.lean` & full-library axiom scan — **PASS**: all `3/3` Comparator
+   targets and all `99/99` public theorems (`96` library + `3` `RegistrySolution`) depend strictly
+   on `[propext, Classical.choice, Quot.sound]`.
+3. `bash scripts/kernel_replay.sh` + standalone `nanoda 0.4.32` — **PASS (7/7 kernels)**:
+   - `leanchecker` olean replay: `26` modules + `1` declaration-free root parent = `27` inventoried
+     (`367 s`, peak RSS `2.8 GB`).
+   - `leanexport`: `226/226` safe names covered (`missing=0`), `55,976` declaration records
+     (`410,631,392` bytes, SHA-256 `7a624fc14fe8e724f0f55e591ee7ef39d312e36e98ccd692fb4c756b6fa2837f`).
+   - Accepted by all 6 export checkers (`leanchecker --from-export`,
+     `leanchecker-paranoid --from-export`, `lean4lean --import` `55,973` decls, bundled `nanoda`
+     `58,079` decls, `con-leche --verified` `55,976` decls, `con-ron --verified` `55,976` decls)
+     plus standalone `nanoda 0.4.32` (`58,079` declarations, `0` errors).
+4. Sandboxed `lake comparator --config=comparator.json` — **PASS (4/4 runs)**: standard mode
+   (`Lean default`), external `nanoda 0.4.32` mode, `--paranoid` mode (all 6 kernels: `Lean
+   paranoid`, `lean4lean` `45,163` decls, `nanoda`, `con-leche --verified` `45,166` decls,
+   `con-ron --verified` `45,166` decls, `Lean default`), plus a mutated-definition negative control
+   (mutating `uOrder5` constant `5 → 6`) rejected cleanly (`exit 1`).

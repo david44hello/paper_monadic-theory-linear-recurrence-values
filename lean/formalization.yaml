@@ -176,8 +176,23 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent cold verification receipts (cold build, PrintAxioms, kernel replay, and
-    sandboxed lake comparator).
+    Independent statement audit against the frozen v1.06 manuscript passed. Independent cold
+    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
+    16062100b3f31aa85f04c766daf48b9f1c856162 (tree 2f687f1a55521052023a9d19350e3ed8eb1c740f; all
+    Lean sources, comparator files, and build inputs carry over byte-identically): clean
+    scripts/check.sh (38 mapped declarations across 17 mapped rows, 14 unmapped, AUDIT.md match,
+    0 warnings across all 26 library modules and RegistrySolution.lean, clean tree);
+    PrintAxioms.lean (3/3 Comparator targets) and full-library axiom scan (99/99 public theorems
+    in RecurrenceMSO/ and RegistrySolution.lean) strictly on [propext, Classical.choice,
+    Quot.sound]; whole-library scripts/kernel_replay.sh (26 olean modules plus declaration-free
+    root parent replayed by leanchecker; leanexport 226/226 safe names, 55,976 records, SHA-256
+    7a624fc14fe8e724f0f55e591ee7ef39d312e36e98ccd692fb4c756b6fa2837f) accepted by all 6 export
+    checkers (leanchecker, leanchecker-paranoid, lean4lean 55,973 decls, bundled nanoda 58,079
+    decls, con-leche --verified 55,976 decls, con-ron --verified 55,976 decls) plus standalone
+    nanoda 0.4.32 (58,079 declarations, 0 errors); and sandboxed lake comparator passed in standard,
+    external nanoda 0.4.32, and --paranoid modes (Lean paranoid, lean4lean 45,163 decls, nanoda,
+    con-leche --verified 45,166 decls, con-ron --verified 45,166 decls, Lean default) while
+    rejecting a mutated-definition control (exit code 1).
 alignment:
   namespace: RecurrenceMSORegistry
   statements:
